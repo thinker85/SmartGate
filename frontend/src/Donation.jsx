@@ -33,9 +33,21 @@ function Donation() {
       order_id: orderData.orderId,
 
       // 3. Payment success handler
-      handler: function (paymentResponse) {
-        console.log("Payment Response:", paymentResponse);
+      handler: async function (paymentResponse) {
+  const token = localStorage.getItem("token");
+
+  const verifyResponse = await axios.post(
+    "http://localhost:5000/api/payment/verify",
+    paymentResponse,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
+    }
+  );
+
+  console.log("Verification Response:", verifyResponse.data);
+},
 
       theme: {
         color: "#3399cc",
