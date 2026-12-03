@@ -70,7 +70,7 @@ function App() {
         <Route path="/chat" element={<Chat />} />
         <Route path="/guard-login" element={<GuardLogin/>}/>
         <Route path="/visitor-entry" element={<VisitorEntry/>}/>
-         <Route path="/donation" element={<Donation/>}/>
+        <Route path="/Donation" element={<Donation/>}/>
 
 
       </Routes>
